@@ -1,0 +1,66 @@
+<!--pages/custom-allocation/custom-allocation.wxml-->
+<view class="container">
+  <!-- 顶部导航栏 -->
+  <view class="navbar">
+    <view class="back-button" bindtap="handleBack">
+      <text class="back-icon">‹</text>
+      <text class="back-text">返回</text>
+    </view>
+    <text class="navbar-title">自定义技能分配</text>
+  </view>
+
+  <scroll-view scroll-y class="scroll-content">
+    <!-- 分配中 -->
+    <view class="loading-container" wx:if="{{isAllocating}}">
+      <text class="loading-text">正在分配技能...</text>
+    </view>
+
+    <!-- 分配结果显示 -->
+    <view class="after-allocation" wx:if="{{showResult}}">
+      <view class="result-header">
+        <text class="result-icon">✨</text>
+        <text class="result-title">自定义技能分配完成</text>
+      </view>
+      <text class="allocation-time">分配时间: {{allocationResult.allocationTime}}</text>
+
+      <!-- 玩家1技能 -->
+      <view class="player-section">
+        <view class="player-header">
+          <view class="player-dot blue"></view>
+          <text class="player-name">{{allocationResult.player1.playerName}}</text>
+          <text class="player-count">({{allocationResult.player1.skills.length}}个技能)</text>
+        </view>
+        <view class="skills-list">
+          <view class="skill-card" wx:for="{{allocationResult.player1.skills}}" wx:key="id">
+            <view class="skill-header">
+              <text class="skill-name">{{item.name}}</text>
+              <text class="skill-type {{item.type}}">{{item.type === 'active' ? '主动' : item.type === 'passive' ? '被动' : item.type === 'ultimate' ? '大招' : '特殊'}}</text>
+            </view>
+            <text class="skill-description">{{item.description}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 玩家2技能 -->
+      <view class="player-section">
+        <view class="player-header">
+          <view class="player-dot red"></view>
+          <text class="player-name">{{allocationResult.player2.playerName}}</text>
+          <text class="player-count">({{allocationResult.player2.skills.length}}个技能)</text>
+        </view>
+        <view class="skills-list">
+          <view class="skill-card" wx:for="{{allocationResult.player2.skills}}" wx:key="id">
+            <view class="skill-header">
+              <text class="skill-name">{{item.name}}</text>
+              <text class="skill-type {{item.type}}">{{item.type === 'active' ? '主动' : item.type === 'passive' ? '被动' : item.type === 'ultimate' ? '大招' : '特殊'}}</text>
+            </view>
+            <text class="skill-description">{{item.description}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 重新分配按钮 -->
+      <button class="reallocate-button" bindtap="reallocate">重新分配</button>
+    </view>
+  </scroll-view>
+</view>

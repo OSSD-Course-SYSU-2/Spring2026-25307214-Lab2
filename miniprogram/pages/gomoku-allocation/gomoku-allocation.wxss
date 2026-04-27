@@ -1,0 +1,375 @@
+/* pages/gomoku-allocation/gomoku-allocation.wxss */
+.container {
+  width: 100%;
+  height: 100vh;
+  background-color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 导航栏 */
+.navbar {
+  width: 100%;
+  height: 120rpx;
+  background-color: #FFFFFF;
+  padding: 0 32rpx;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 4rpx 8rpx rgba(0, 0, 0, 0.05);
+  position: relative;
+  z-index: 10;
+}
+
+.back-button {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 40rpx;
+  border-radius: 40rpx;
+  background-color: #F0F7FF;
+}
+
+.back-icon {
+  font-size: 48rpx;
+  color: #007DFF;
+  margin-right: 8rpx;
+}
+
+.back-text {
+  font-size: 32rpx;
+  color: #007DFF;
+}
+
+.navbar-title {
+  flex: 1;
+  text-align: center;
+  font-size: 40rpx;
+  font-weight: 500;
+  color: #1A1A1A;
+  margin-right: 160rpx;
+}
+
+/* 滚动内容 */
+.scroll-content {
+  flex: 1;
+  width: 100%;
+}
+
+/* 分配前 */
+.before-allocation {
+  width: 100%;
+  padding: 120rpx 32rpx 80rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.gomoku-icon {
+  margin-bottom: 64rpx;
+}
+
+.board {
+  width: 240rpx;
+  height: 240rpx;
+  background-color: #F5E6C8;
+  border: 2rpx solid #8B7355;
+  border-radius: 16rpx;
+  padding: 20rpx;
+}
+
+.board-row {
+  display: flex;
+  justify-content: space-around;
+}
+
+.board-cell {
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.dot {
+  width: 12rpx;
+  height: 12rpx;
+  background-color: #666666;
+  border-radius: 50%;
+}
+
+.piece {
+  width: 40rpx;
+  height: 40rpx;
+  background-color: #000000;
+  border-radius: 50%;
+  position: absolute;
+}
+
+.title {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #1A1A1A;
+  margin-bottom: 32rpx;
+  text-align: center;
+}
+
+.description {
+  font-size: 32rpx;
+  color: #666666;
+  margin-bottom: 16rpx;
+  text-align: center;
+}
+
+.start-button {
+  width: 560rpx;
+  height: 112rpx;
+  line-height: 112rpx;
+  font-size: 40rpx;
+  font-weight: 500;
+  background-color: #007DFF;
+  color: white;
+  border-radius: 56rpx;
+  margin: 96rpx 0 64rpx;
+  box-shadow: 0 8rpx 16rpx rgba(0, 125, 255, 0.2);
+  border: none;
+}
+
+.start-button.disabled {
+  background-color: #999999;
+  box-shadow: 0 8rpx 16rpx rgba(153, 153, 153, 0.2);
+}
+
+.start-button::after {
+  border: none;
+}
+
+.stats-card {
+  width: 90%;
+  padding: 40rpx;
+  background-color: #F8F9FA;
+  border-radius: 32rpx;
+  box-shadow: 0 8rpx 16rpx rgba(0, 0, 0, 0.05);
+}
+
+.stats-title {
+  font-size: 36rpx;
+  font-weight: 500;
+  color: #1A1A1A;
+  margin-bottom: 32rpx;
+  text-align: center;
+  display: block;
+}
+
+.stats-row {
+  display: flex;
+  justify-content: space-around;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-number {
+  font-size: 48rpx;
+  font-weight: bold;
+  margin-bottom: 8rpx;
+}
+
+.stat-number.blue {
+  color: #007DFF;
+}
+
+.stat-number.orange {
+  color: #FF9500;
+}
+
+.stat-number.green {
+  color: #34C759;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #666666;
+}
+
+/* 分配后 */
+.after-allocation {
+  width: 100%;
+  padding: 40rpx 32rpx;
+}
+
+.result-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16rpx;
+}
+
+.result-icon {
+  font-size: 48rpx;
+  margin-right: 16rpx;
+}
+
+.result-title {
+  font-size: 44rpx;
+  font-weight: bold;
+  color: #1A1A1A;
+}
+
+.allocation-time {
+  font-size: 28rpx;
+  color: #666666;
+  text-align: center;
+  margin-bottom: 64rpx;
+  display: block;
+}
+
+/* 玩家区域 */
+.player-section {
+  width: 100%;
+  padding: 40rpx 32rpx;
+  background-color: #F8F9FA;
+  border-radius: 32rpx;
+  margin-bottom: 48rpx;
+}
+
+.player-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 32rpx;
+}
+
+.player-dot {
+  width: 24rpx;
+  height: 24rpx;
+  border-radius: 50%;
+  margin-right: 16rpx;
+}
+
+.player-dot.blue {
+  background-color: #007DFF;
+}
+
+.player-dot.red {
+  background-color: #FF3B30;
+}
+
+.player-name {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #1A1A1A;
+}
+
+.player-count {
+  font-size: 28rpx;
+  color: #666666;
+  margin-left: 16rpx;
+}
+
+/* 技能卡片 */
+.skills-list {
+  width: 100%;
+}
+
+.skill-card {
+  width: 100%;
+  padding: 24rpx;
+  background-color: #FFFFFF;
+  border-radius: 24rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 4rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+
+.skill-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+}
+
+.skill-name {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #1A1A1A;
+  flex: 1;
+}
+
+.skill-type {
+  font-size: 24rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 20rpx;
+}
+
+.skill-type.active {
+  color: #007DFF;
+  background-color: #E6F2FF;
+}
+
+.skill-type.passive {
+  color: #34C759;
+  background-color: #E6F7E9;
+}
+
+.skill-type.ultimate {
+  color: #FF3B30;
+  background-color: #FFE6E6;
+}
+
+.skill-type.special {
+  color: #AF52DE;
+  background-color: #F2E6FF;
+}
+
+.skill-description {
+  font-size: 26rpx;
+  color: #666666;
+  margin-bottom: 16rpx;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.skill-attrs {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.attr-item {
+  display: flex;
+  align-items: center;
+  margin-right: 24rpx;
+}
+
+.attr-icon {
+  font-size: 24rpx;
+  margin-right: 8rpx;
+}
+
+.attr-text {
+  font-size: 24rpx;
+  color: #666666;
+}
+
+/* 重新分配按钮 */
+.reallocate-button {
+  width: 400rpx;
+  height: 96rpx;
+  line-height: 96rpx;
+  font-size: 36rpx;
+  font-weight: 500;
+  background-color: #34C759;
+  color: white;
+  border-radius: 48rpx;
+  margin: 32rpx auto 80rpx;
+  box-shadow: 0 6rpx 12rpx rgba(52, 199, 89, 0.2);
+  border: none;
+}
+
+.reallocate-button::after {
+  border: none;
+}

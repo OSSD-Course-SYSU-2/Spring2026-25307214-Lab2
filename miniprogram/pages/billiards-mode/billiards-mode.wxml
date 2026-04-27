@@ -1,0 +1,60 @@
+<!--pages/billiards-mode/billiards-mode.wxml-->
+<view class="container">
+  <!-- 顶部导航栏 -->
+  <view class="navbar">
+    <view class="back-button" bindtap="handleBack">
+      <text class="back-icon">‹</text>
+      <text class="back-text">返回</text>
+    </view>
+    <text class="navbar-title">台球模式</text>
+    <view class="placeholder"></view>
+  </view>
+
+  <view class="divider"></view>
+
+  <scroll-view scroll-y class="scroll-content">
+    <!-- 模式介绍卡片 -->
+    <view class="intro-card">
+      <text class="title">台球技能模式</text>
+      <text class="subtitle">体验独特的台球技能对战</text>
+
+      <!-- 技能分配说明 -->
+      <view class="rules-card">
+        <text class="rules-title">技能分配规则</text>
+        <view class="rule-item">
+          <view class="rule-dot"></view>
+          <text class="rule-text">系统将从17个台球技能中随机选择10个</text>
+        </view>
+        <view class="rule-item">
+          <view class="rule-dot"></view>
+          <text class="rule-text">平均分配给两方玩家（每方5个技能）</text>
+        </view>
+        <view class="rule-item">
+          <view class="rule-dot"></view>
+          <text class="rule-text">技能类型包括：主动、被动、大招、特殊</text>
+        </view>
+      </view>
+
+      <!-- 技能统计 -->
+      <view class="stats-row">
+        <view class="stat-item">
+          <text class="stat-number blue">17</text>
+          <text class="stat-label">总技能数</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-number orange">10</text>
+          <text class="stat-label">分配数量</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-number green">5</text>
+          <text class="stat-label">每方获得</text>
+        </view>
+      </view>
+
+      <!-- 开始分配按钮 -->
+      <button class="start-button" bindtap="handleStartAllocation">开始分配技能</button>
+
+      <text class="hint-text">接下来系统会自动帮你分配技能</text>
+    </view>
+  </scroll-view>
+</view>

@@ -1,0 +1,132 @@
+<!--pages/gomoku-allocation/gomoku-allocation.wxml-->
+<view class="container">
+  <!-- 顶部导航栏 -->
+  <view class="navbar">
+    <view class="back-button" bindtap="handleBack">
+      <text class="back-icon">‹</text>
+      <text class="back-text">返回</text>
+    </view>
+    <text class="navbar-title">技能分配结果</text>
+  </view>
+
+  <scroll-view scroll-y class="scroll-content">
+    <!-- 分配前的提示 -->
+    <view class="before-allocation" wx:if="{{!showResult}}">
+      <!-- 五子棋图标 -->
+      <view class="gomoku-icon">
+        <view class="board">
+          <view class="board-row" wx:for="{{[0,1,2]}}" wx:key="*this">
+            <view class="board-cell" wx:for="{{[0,1,2]}}" wx:key="*this">
+              <view class="dot"></view>
+              <view class="piece" wx:if="{{item === 1 && index === 1}}"></view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <text class="title">五子棋技能分配</text>
+      <text class="description">系统将从53个技能中随机选择20个</text>
+      <text class="description">平均分配给两方玩家（每方10个技能）</text>
+
+      <!-- 开始分配按钮 -->
+      <button class="start-button {{isAllocating ? 'disabled' : ''}}" bindtap="startAllocation" disabled="{{isAllocating}}">
+        {{isAllocating ? '分配中...' : '开始分配'}}
+      </button>
+
+      <!-- 技能统计 -->
+      <view class="stats-card">
+        <text class="stats-title">技能统计</text>
+        <view class="stats-row">
+          <view class="stat-item">
+            <text class="stat-number blue">53</text>
+            <text class="stat-label">总技能数</text>
+          </view>
+          <view class="stat-item">
+            <text class="stat-number orange">20</text>
+            <text class="stat-label">随机选择</text>
+          </view>
+          <view class="stat-item">
+            <text class="stat-number green">10</text>
+            <text class="stat-label">每方获得</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 分配结果显示 -->
+    <view class="after-allocation" wx:if="{{showResult}}">
+      <view class="result-header">
+        <text class="result-icon">🎲</text>
+        <text class="result-title">技能分配完成</text>
+      </view>
+      <text class="allocation-time">分配时间: {{allocationResult.allocationTime}}</text>
+
+      <!-- 玩家1技能 -->
+      <view class="player-section">
+        <view class="player-header">
+          <view class="player-dot blue"></view>
+          <text class="player-name">{{allocationResult.player1.playerName}}</text>
+          <text class="player-count">({{allocationResult.player1.skills.length}}个技能)</text>
+        </view>
+        <view class="skills-list">
+          <view class="skill-card" wx:for="{{allocationResult.player1.skills}}" wx:key="id">
+            <view class="skill-header">
+              <text class="skill-name">{{item.name}}</text>
+              <text class="skill-type {{item.type}}">{{item.type === 'active' ? '主动' : item.type === 'passive' ? '被动' : item.type === 'ultimate' ? '大招' : '特殊'}}</text>
+            </view>
+            <text class="skill-description">{{item.description}}</text>
+            <view class="skill-attrs">
+              <view class="attr-item" wx:if="{{item.cooldown}}">
+                <text class="attr-icon">🔄</text>
+                <text class="attr-text">CD: {{item.cooldown}}回合</text>
+              </view>
+              <view class="attr-item" wx:if="{{item.cost !== undefined}}">
+                <text class="attr-icon">⚡</text>
+                <text class="attr-text">消耗: {{item.cost}}能量</text>
+              </view>
+              <view class="attr-item" wx:if="{{item.usageLimit}}">
+                <text class="attr-icon">🎯</text>
+                <text class="attr-text">每局{{item.usageLimit}}次</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 玩家2技能 -->
+      <view class="player-section">
+        <view class="player-header">
+          <view class="player-dot red"></view>
+          <text class="player-name">{{allocationResult.player2.playerName}}</text>
+          <text class="player-count">({{allocationResult.player2.skills.length}}个技能)</text>
+        </view>
+        <view class="skills-list">
+          <view class="skill-card" wx:for="{{allocationResult.player2.skills}}" wx:key="id">
+            <view class="skill-header">
+              <text class="skill-name">{{item.name}}</text>
+              <text class="skill-type {{item.type}}">{{item.type === 'active' ? '主动' : item.type === 'passive' ? '被动' : item.type === 'ultimate' ? '大招' : '特殊'}}</text>
+            </view>
+            <text class="skill-description">{{item.description}}</text>
+            <view class="skill-attrs">
+              <view class="attr-item" wx:if="{{item.cooldown}}">
+                <text class="attr-icon">🔄</text>
+                <text class="attr-text">CD: {{item.cooldown}}回合</text>
+              </view>
+              <view class="attr-item" wx:if="{{item.cost !== undefined}}">
+                <text class="attr-icon">⚡</text>
+                <text class="attr-text">消耗: {{item.cost}}能量</text>
+              </view>
+              <view class="attr-item" wx:if="{{item.usageLimit}}">
+                <text class="attr-icon">🎯</text>
+                <text class="attr-text">每局{{item.usageLimit}}次</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 重新分配按钮 -->
+      <button class="reallocate-button" bindtap="reallocate">重新分配</button>
+    </view>
+  </scroll-view>
+</view>

@@ -1,0 +1,38 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 顶部装饰元素 -->
+  <view class="top-decoration">
+    <view class="circle circle-large"></view>
+    <view class="circle circle-small"></view>
+  </view>
+
+  <!-- 大标题 -->
+  <view class="title">技能选择模拟器</view>
+
+  <!-- 副标题 -->
+  <view class="subtitle">请选择您想要体验的技能模式</view>
+
+  <!-- 按钮容器 -->
+  <view class="button-container">
+    <!-- 五子棋模式按钮 -->
+    <button class="mode-button" bindtap="handleGomokuClick">
+      五子棋模式
+    </button>
+
+    <!-- 台球模式按钮 -->
+    <button class="mode-button" bindtap="handleBilliardsClick">
+      台球模式
+    </button>
+
+    <!-- 自定义模式按钮 -->
+    <button class="mode-button" bindtap="handleCustomClick">
+      自定义
+    </button>
+  </view>
+
+  <!-- 底部装饰元素 -->
+  <view class="bottom-decoration">
+    <view class="circle circle-small"></view>
+    <view class="circle circle-large"></view>
+  </view>
+</view>

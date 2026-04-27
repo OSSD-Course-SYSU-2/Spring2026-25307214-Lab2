@@ -1,0 +1,56 @@
+<!--pages/custom-mode/custom-mode.wxml-->
+<view class="container">
+  <!-- 顶部导航栏 -->
+  <view class="navbar">
+    <view class="back-button" bindtap="handleBack">
+      <text class="back-icon">‹</text>
+      <text class="back-text">返回</text>
+    </view>
+    <text class="navbar-title">自定义模式</text>
+    <view class="placeholder"></view>
+  </view>
+
+  <view class="divider"></view>
+
+  <scroll-view scroll-y class="scroll-content">
+    <view class="content-card">
+      <text class="title">自定义技能设置</text>
+      <text class="subtitle">创建属于你自己的技能分配规则</text>
+
+      <!-- 输入区域 -->
+      <view class="input-section">
+        <view class="input-item">
+          <text class="input-label">总技能数</text>
+          <input class="input-field" type="number" value="{{totalSkills}}" bindinput="onTotalSkillsInput" placeholder="请输入总技能数" />
+          <text class="input-hint">(2-50个)</text>
+        </view>
+
+        <view class="input-item">
+          <text class="input-label">每人技能数</text>
+          <input class="input-field" type="number" value="{{skillsPerPlayer}}" bindinput="onSkillsPerPlayerInput" placeholder="请输入每人技能数" />
+          <text class="input-hint">(每人获得的技能数)</text>
+        </view>
+      </view>
+
+      <!-- 说明 -->
+      <view class="rules-card">
+        <text class="rules-title">分配规则说明</text>
+        <view class="rule-item">
+          <view class="rule-dot"></view>
+          <text class="rule-text">总技能数必须为偶数，以便平均分配</text>
+        </view>
+        <view class="rule-item">
+          <view class="rule-dot"></view>
+          <text class="rule-text">每人技能数不能超过总技能数的一半</text>
+        </view>
+        <view class="rule-item">
+          <view class="rule-dot"></view>
+          <text class="rule-text">接下来需要为每个技能输入详细信息</text>
+        </view>
+      </view>
+
+      <!-- 开始按钮 -->
+      <button class="start-button" bindtap="handleStartSetup">开始设置技能</button>
+    </view>
+  </scroll-view>
+</view>

@@ -1,0 +1,19 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/gomoku-allocation/gomoku-allocation",
+    "pages/billiards-mode/billiards-mode",
+    "pages/billiards-allocation/billiards-allocation",
+    "pages/custom-mode/custom-mode",
+    "pages/custom-input/custom-input",
+    "pages/custom-allocation/custom-allocation"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#4A90E2",
+    "navigationBarTitleText": "技能选择模拟器",
+    "navigationBarTextStyle": "white"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

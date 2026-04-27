@@ -1,0 +1,48 @@
+<!--pages/custom-input/custom-input.wxml-->
+<view class="container">
+  <!-- 顶部导航栏 -->
+  <view class="navbar">
+    <view class="back-button" bindtap="handleBack">
+      <text class="back-icon">‹</text>
+      <text class="back-text">返回</text>
+    </view>
+    <text class="navbar-title">输入技能信息</text>
+  </view>
+
+  <scroll-view scroll-y class="scroll-content">
+    <view class="content-card">
+      <text class="title">请为每个技能输入详细信息</text>
+      <text class="subtitle">共 {{totalSkills}} 个技能</text>
+
+      <!-- 技能列表 -->
+      <view class="skills-list">
+        <view class="skill-input-card" wx:for="{{skills}}" wx:key="id">
+          <view class="skill-number">技能 {{item.id}}</view>
+          
+          <view class="input-group">
+            <text class="input-label">技能名称</text>
+            <input class="input-field" value="{{item.name}}" bindinput="onNameInput" data-index="{{index}}" placeholder="请输入技能名称" />
+          </view>
+
+          <view class="input-group">
+            <text class="input-label">技能描述</text>
+            <textarea class="textarea-field" value="{{item.description}}" bindinput="onDescriptionInput" data-index="{{index}}" placeholder="请输入技能描述" auto-height />
+          </view>
+
+          <view class="input-group">
+            <text class="input-label">技能类型</text>
+            <picker mode="selector" range="{{['主动', '被动', '大招', '特殊']}}" value="{{item.type === 'active' ? 0 : item.type === 'passive' ? 1 : item.type === 'ultimate' ? 2 : 3}}" bindchange="onTypeChange" data-index="{{index}}">
+              <view class="picker-field">
+                <text>{{item.type === 'active' ? '主动' : item.type === 'passive' ? '被动' : item.type === 'ultimate' ? '大招' : '特殊'}}</text>
+                <text class="picker-arrow">▼</text>
+              </view>
+            </picker>
+          </view>
+        </view>
+      </view>
+
+      <!-- 完成按钮 -->
+      <button class="complete-button" bindtap="handleComplete">完成输入</button>
+    </view>
+  </scroll-view>
+</view>
