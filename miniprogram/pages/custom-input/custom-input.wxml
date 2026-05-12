@@ -44,5 +44,8 @@
       <!-- 完成按钮 -->
       <button class="complete-button" bindtap="handleComplete">完成输入</button>
     </view>
+
+    <!-- 备案信息 -->
+    <view class="icp-info">备案/许可证编号为：粤ICP备2026052266号，审核通过日期：2026-05-06。</view>
   </scroll-view>
 </view>

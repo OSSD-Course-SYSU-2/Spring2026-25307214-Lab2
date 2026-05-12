@@ -172,6 +172,14 @@ struct Index {
       .width('100%')
       .justifyContent(FlexAlign.End)
       .padding({ right: 30, top: 80 })
+
+      // 备案信息
+      Text('备案/许可证编号为：粤ICP备2026052266号，审核通过日期：2026-05-06。')
+        .fontSize(10)
+        .fontColor('#999999')
+        .margin({ top: 40 })
+        .textAlign(TextAlign.Center)
+        .width('100%')
     }
     .width('100%')
     .height('100%')

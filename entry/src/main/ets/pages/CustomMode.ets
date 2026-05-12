@@ -302,7 +302,15 @@ struct CustomMode {
             .padding({ left: 24, right: 24 })
           }
         }
-        .padding({ left: 16, right: 16, bottom: 40 })
+        .padding({ left: 16, right: 16, bottom: 20 })
+
+        // 备案信息
+        Text('备案/许可证编号为：粤ICP备2026052266号，审核通过日期：2026-05-06。')
+          .fontSize(10)
+          .fontColor('#999999')
+          .margin({ bottom: 20 })
+          .textAlign(TextAlign.Center)
+          .width('100%')
       }
       .scrollable(ScrollDirection.Vertical)
       .scrollBar(BarState.Off)

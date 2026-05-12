@@ -438,6 +438,14 @@ struct GomokuSkillAllocation {
         }
         .width('100%')
         .padding({ left: 16, right: 16 })
+
+        // 备案信息
+        Text('备案/许可证编号为：粤ICP备2026052266号，审核通过日期：2026-05-06。')
+          .fontSize(10)
+          .fontColor('#999999')
+          .margin({ top: 20, bottom: 20 })
+          .textAlign(TextAlign.Center)
+          .width('100%')
       }
       .scrollable(ScrollDirection.Vertical)
       .scrollBar(BarState.Auto)

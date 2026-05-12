@@ -1,9 +1,10 @@
 {
-  "miniprogramRoot": "miniprogram/",
+  "miniprogramRoot": "./",
   "compileType": "miniprogram",
+  "srcMiniprogramRoot": "./",
   "projectname": "skill-allocation-simulator",
   "description": "技能选择模拟器 - 微信小程序版",
-  "appid": "touristappid",
+  "appid": "wx87dd90e698eef021",
   "setting": {
     "urlCheck": true,
     "es6": true,
@@ -40,9 +41,21 @@
     "disableUseStrict": false,
     "minifyWXML": true,
     "showES6CompileOption": false,
-    "useCompilerPlugins": false
+    "useCompilerPlugins": false,
+    "compileWorklet": false,
+    "uploadWithSourceMap": true,
+    "localPlugins": false,
+    "condition": false,
+    "swc": false,
+    "disableSWC": true
   },
   "simulatorType": "wechat",
   "simulatorPluginLibVersion": {},
-  "condition": {}
+  "libVersion": "3.3.4",
+  "condition": {},
+  "packOptions": {
+    "ignore": [],
+    "include": []
+  },
+  "editorSetting": {}
 }

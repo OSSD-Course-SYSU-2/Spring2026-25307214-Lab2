@@ -1,10 +1,8 @@
 // app.js
 App({
   onLaunch() {
-    // 展示本地存储能力
-    const logs = wx.getStorageSync('logs') || []
-    logs.unshift(Date.now())
-    wx.setStorageSync('logs', logs)
+    // 小程序启动时执行
+    console.log('小程序启动成功');
   },
   
   globalData: {

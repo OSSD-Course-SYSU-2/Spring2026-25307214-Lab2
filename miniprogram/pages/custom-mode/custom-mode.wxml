@@ -52,5 +52,8 @@
       <!-- 开始按钮 -->
       <button class="start-button" bindtap="handleStartSetup">开始设置技能</button>
     </view>
+
+    <!-- 备案信息 -->
+    <view class="icp-info">备案/许可证编号为：粤ICP备2026052266号，审核通过日期：2026-05-06。</view>
   </scroll-view>
 </view>
