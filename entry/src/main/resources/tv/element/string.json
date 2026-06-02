@@ -1,0 +1,12 @@
+{
+  "string": [
+    {
+      "name": "EntryAbility_label",
+      "value": "智慧屏应用"
+    },
+    {
+      "name": "module_desc",
+      "value": "智慧屏端模块描述"
+    }
+  ]
+}

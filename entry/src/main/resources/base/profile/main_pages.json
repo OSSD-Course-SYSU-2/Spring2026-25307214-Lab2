@@ -1,0 +1,11 @@
+{
+  "src": [
+    "pages/Index",
+    "pages/GomokuSkillAllocation",
+    "pages/BilliardsMode",
+    "pages/BilliardsSkillAllocation",
+    "pages/CustomMode",
+    "pages/CustomSkillInput",
+    "pages/CustomSkillAllocation"
+  ]
+}

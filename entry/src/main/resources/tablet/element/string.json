@@ -1,0 +1,12 @@
+{
+  "string": [
+    {
+      "name": "EntryAbility_label",
+      "value": "平板应用"
+    },
+    {
+      "name": "module_desc",
+      "value": "平板端模块描述"
+    }
+  ]
+}
